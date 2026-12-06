@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Taxonomy of Untruth &amp; Commercial Distortion · Jessica Ho</title>
+<meta name="description" content="A scrolling monograph and infographic (concept and editorial direction by Jessica Ho): 42 subtypes of untruth across 6 epistemic tiers, and how 6 commercial channels distort buyer information.">
+<meta property="og:title" content="A Taxonomy of Untruth, and How Commercial Information Gets Corrupted">
+<meta property="og:description" content="42 subtypes of untruth across 6 epistemic tiers, paired with the 6 commercial channels where seller incentives bend buyer information at scale.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://melongril.github.io/taxonomy-of-untruth/">
+<link rel="canonical" href="https://melongril.github.io/taxonomy-of-untruth/">
+<!-- Epistemology & Commercial Distortion Monograph · Concept & Editorial Direction by Jessica Ho -->
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #f3eee2;
+    --bg-tint: #eae3d2;
+    --ink: #1c1612;
+    --ink-2: #4a3a2c;
+    --ink-3: #6e5c4b;
+    --accent: #8b2e1e;
+    --accent-wash: rgba(139, 46, 30, 0.09);
+    --rule: rgba(28, 22, 18, 0.18);
+    --rule-heavy: #1c1612;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #1c1d21;
+    --bg-tint: #24262c;
+    --ink: #cfccc4;
+    --ink-2: #aca89e;
+    --ink-3: #8a867c;
+    --accent: #d97757;
+    --accent-wash: rgba(217, 119, 87, 0.13);
+    --rule: rgba(207, 204, 196, 0.15);
+    --rule-heavy: rgba(207, 204, 196, 0.55);
+  }
+
+  ::selection {
+    background: var(--accent-wash);
+    color: var(--ink);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.56;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  html[data-theme="dark"] body {
+    line-height: 1.6;
+    letter-spacing: 0.004em;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  p, dd, li {
+    text-wrap: pretty;
+  }
+
+  button, input {
+    font-family: var(--serif);
+  }
+
+  button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: min(1080px, calc(100% - 56px));
+    margin: 0 auto;
+    padding: 28px 0 96px;
+  }
+
+  .global-nav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 0 14px;
+    border-bottom: 1.5px solid var(--rule-heavy);
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+  }
+
+  .masthead-id {
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .masthead-id strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .masthead-links {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 4px 0;
+    font-size: 14px;
+    color: var(--ink-2);
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1.5px solid transparent;
+    transition: color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
+  .nav-link[aria-selected="true"] {
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom-color: var(--accent);
+  }
+
+  .theme-switch {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 4px 0 4px 16px;
+    border-left: 1px solid var(--rule);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+
+  .theme-switch:hover {
+    color: var(--accent);
+  }
+
+  .ink-link {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .ink-link:hover {
+    color: var(--ink);
+  }
+
+  .colophon {
+    margin-top: 72px;
+    padding-top: 28px;
+    border-top: 1.5px solid var(--rule-heavy);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  .colophon h2 {
+    font-size: 16px;
+    margin: 0 0 8px;
+  }
+
+  .colophon p {
+    margin: 0 0 10px;
+    max-width: 500px;
+  }
+
+  .colophon a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  :root {
+    --spot: #85CED1;
+    --accent: #1d6f73;
+    --accent-wash: rgba(133, 206, 209, 0.26);
+  }
+
+  html[data-theme="dark"] {
+    --spot: #85CED1;
+    --accent: #85CED1;
+    --accent-wash: rgba(133, 206, 209, 0.18);
+  }
+
+  .ink-link, .colophon a {
+    color: var(--ink);
+    text-decoration-color: var(--spot);
+    text-decoration-thickness: 2.5px;
+    text-underline-offset: 3px;
+  }
+
+  html[data-theme="dark"] .ink-link,
+  html[data-theme="dark"] .colophon a {
+    color: var(--spot);
+    text-decoration-thickness: 1.5px;
+  }
+
+  .wrap {
+    width: min(980px, calc(100% - 56px));
+    margin: 0 auto;
+    padding: 28px 0 104px;
+  }
+
+  .global-nav {
+    margin-bottom: 56px;
+  }
+
+  .theme-switch {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .hero {
+    margin-bottom: 72px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero h1 {
+    font-size: 44px;
+    line-height: 1.08;
+    letter-spacing: -0.024em;
+    margin: 0 0 26px;
+    max-width: 780px;
+  }
+
+  .paper-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .hero-lead {
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.46;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+
+  .hero-prose {
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 500px;
+  }
+
+  .scholar-margin {
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.56;
+    color: var(--ink-3);
+    margin: 6px 0 0;
+  }
+
+  .scholar-margin strong {
+    font-style: normal;
+    color: var(--ink-2);
+    font-weight: 700;
+  }
+
+  /* Section Headings */
+  .paper-sec {
+    margin-bottom: 84px;
+  }
+
+  .sec-head-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .sec-h2 {
+    font-size: 20px;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .sec-h2 span {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    margin-right: 8px;
+  }
+
+  .sec-intro {
+    font-size: 16px;
+    color: var(--ink-2);
+    margin: 0 0 28px;
+    max-width: 500px;
+  }
+
+  /* Infographic Figure 1: Epistemic Continuum */
+  .continuum-fig {
+    margin-bottom: 24px;
+  }
+
+  .regime-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 3fr;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+
+  .regime-span {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-3);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+    text-align: center;
+  }
+
+  .axis-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .axis-line {
+    position: absolute;
+    top: 15px;
+    left: 8.33%;
+    right: 8.33%;
+    height: 1.5px;
+    background: var(--rule-heavy);
+    pointer-events: none;
+  }
+
+  .axis-stop {
+    position: relative;
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 8px 6px 12px;
+    cursor: pointer;
+    text-align: center;
+    color: var(--ink-2);
+    transition: color 0.15s ease;
+  }
+
+  .axis-stop:hover {
+    color: var(--ink);
+  }
+
+  .axis-dot {
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--rule-heavy);
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .axis-stop:hover .axis-dot {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+  }
+
+  .axis-stop.is-active .axis-dot {
+    background: var(--spot);
+    border-color: var(--rule-heavy);
+    transform: scale(1.28);
+  }
+
+  .axis-stop.is-active .s-lbl {
+    color: var(--ink);
+    background: linear-gradient(transparent 62%, var(--accent-wash) 62%);
+    display: inline-block;
+    padding: 0 4px;
+  }
+
+  .axis-stop.is-active .s-idx {
+    color: var(--accent);
+  }
+
+  .s-idx {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-3);
+    margin-right: 4px;
+  }
+
+  .s-lbl {
+    font-size: 16px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+
+  .s-cnt {
+    font-size: 14px;
+    color: var(--ink-3);
+    display: block;
+  }
+
+  /* Monograph Tier Plate */
+  .tier-plate {
+    background: var(--bg-tint);
+    border-top: 2.5px solid var(--spot);
+    padding: 34px 38px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .tier-plate[hidden] {
+    display: none !important;
+  }
+
+  .plate-tier-h {
+    font-size: 20px;
+    line-height: 1.15;
+    margin: 0 0 10px;
+  }
+
+  .plate-tier-h span {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    margin-right: 6px;
+  }
+
+  .plate-stance {
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.54;
+    color: var(--ink-2);
+    margin: 0 0 18px;
+  }
+
+  .plate-meta {
+    font-size: 14px;
+    line-height: 1.52;
+    color: var(--ink-2);
+    margin: 0 0 10px;
+  }
+
+  .plate-meta:last-child {
+    margin-bottom: 0;
+  }
+
+  .plate-meta strong {
+    color: var(--ink);
+  }
+
+  .specimen-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+  }
+
+  .specimen-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 3px;
+  }
+
+  .specimen-def {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    margin: 0 0 3px;
+  }
+
+  .specimen-eg {
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--ink-3);
+    margin: 0;
+  }
+
+  /* Part II: Scrolling Causal Infographic */
+  .part-divider {
+    padding-top: 56px;
+    border-top: 1.5px solid var(--rule-heavy);
+  }
+
+  .stage-caption {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  .axiom-triptych {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule-heavy);
+    border-bottom: 1px solid var(--rule-heavy);
+    gap: 40px;
+    padding: 22px 0;
+  }
+
+  .triptych-col {
+    font-size: 14px;
+    line-height: 1.54;
+    color: var(--ink-2);
+  }
+
+  .triptych-col strong {
+    font-size: 16px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* Vertical Infographic Flow Connectors */
+  .flow-stem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 0;
+    text-align: center;
+  }
+
+  .flow-stem svg {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .flow-stem span {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-3);
+  }
+
+  /* Stage 2: Channel Schematic */
+  .channel-schematic {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  .channel-index {
+    border-top: 1px solid var(--rule-heavy);
+  }
+
+  .ch-row-btn {
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 13px 12px;
+    text-align: left;
+    font-size: 16px;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  .ch-row-btn:hover {
+    color: var(--ink);
+    background: var(--bg-tint);
+  }
+
+  .ch-row-btn[aria-selected="true"] {
+    color: var(--ink);
+    font-weight: 700;
+    background: var(--accent-wash);
+    box-shadow: inset 4px 0 0 var(--spot);
+  }
+
+  .ch-row-num {
+    font-style: italic;
+    color: var(--accent);
+    margin-right: 8px;
+    font-weight: 400;
+  }
+
+  .ch-row-tiers {
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .channel-sheet {
+    background: var(--bg-tint);
+    border-top: 2.5px solid var(--spot);
+    padding: 30px 36px;
+  }
+
+  .channel-sheet h3 {
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+
+  .channel-sheet-mech {
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-2);
+    margin: 0 0 20px;
+    max-width: 520px;
+  }
+
+  .tactic-ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tactic-ol li {
+    padding: 7px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    align-items: baseline;
+  }
+
+  .tactic-n {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  /* Stage 3: Emergent Market Effects Schematic */
+  .effects-table {
+    border-top: 1px solid var(--rule-heavy);
+  }
+
+  .effect-row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 36px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .effect-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .effect-name span {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    margin-right: 8px;
+  }
+
+  .effect-desc {
+    font-size: 14px;
+    line-height: 1.52;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 580px;
+  }
+
+  /* Section III: Intellectual Lineage & Further Reading */
+  .ref-row {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 44px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+  }
+
+  .ref-row:first-child {
+    border-top: 1px solid var(--rule-heavy);
+  }
+
+  .ref-domain {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  .ref-scope {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  .ref-entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ref-entries li {
+    font-size: 14px;
+    line-height: 1.56;
+    color: var(--ink-2);
+    margin: 0 0 10px;
+  }
+
+  .ref-entries li:last-child {
+    margin-bottom: 0;
+  }
+
+  .ref-entries strong {
+    color: var(--ink);
+  }
+
+  .ref-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--spot);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .ref-link:hover {
+    background: var(--accent-wash);
+  }
+
+  html[data-theme="dark"] .ref-link {
+    color: var(--spot);
+    text-decoration-thickness: 1.5px;
+  }
+
+  @media (max-width: 880px) {
+    .wrap { width: calc(100% - 82px); padding: 36px 0 64px; }
+    .global-nav { margin-bottom: 68px; }
+    .hero { margin-bottom: 56px; padding-bottom: 36px; }
+    .hero h1 { font-size: 28px; margin-bottom: 36px; }
+    .paper-opening { grid-template-columns: 1fr; gap: 32px; }
+    .hero-lead { font-size: 16px; margin-bottom: 24px; }
+    .regime-row { display: none; }
+    .axis-line { display: none; }
+    .axis-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .axis-stop { text-align: left; padding: 10px 12px; background: var(--bg-tint); display: block; }
+    .axis-dot { display: none; }
+    .axis-stop.is-active { outline: 1.5px solid var(--accent); }
+    .tier-plate { grid-template-columns: 1fr; gap: 20px; padding: 24px 20px; }
+    .specimen-grid, .axiom-triptych, .channel-schematic, .effect-row, .ref-row, .colophon {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .channel-sheet { padding: 22px 20px; }
+  }
+
+  @media print {
+    html, body { background: #fff !important; color: #111 !important; }
+    .global-nav, #toggle-all-tiers { display: none !important; }
+    .tier-plate[hidden] { display: grid !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="global-nav" aria-label="Document folio">
+    <div class="masthead-id">
+      <strong>Jessica Ho</strong> · <em>Epistemology &amp; Markets</em>
+    </div>
+    <div class="masthead-links">
+      <button type="button" class="theme-switch" id="theme-toggle" aria-label="Switch color theme">Dark slate</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>A taxonomy of untruth, and how commercial information gets corrupted.</h1>
+    <div class="paper-opening">
+      <div>
+        <p class="hero-lead">Categories of false, distorted, or ungrounded information organized by the speaker's relationship to truth, paired with the six market channels where seller incentives bend buyer information at scale.</p>
+        <p class="hero-prose">Under high-volume information and high-velocity communication, concerns over content quality cannot begin and end at measurements of &ldquo;accuracy.&rdquo; This taxonomy maps untruth along a spectrum of proximity and posture toward shared truth, so that we can address it as a spectrum rather than a binary of true and false.</p>
+      </div>
+      <p class="scholar-margin">
+        <strong>Note on this edition:</strong> First worked out live at the Healthspan Salon in Los Angeles (May 2026).<br><br>
+        Part I maps 42 forms of untruth along a six-step continuum; Part II traces how commercial incentives weave them into steady-state opacity.
+      </p>
+    </div>
+  </header>
+
+  <section class="paper-sec" id="sec-taxonomy" aria-labelledby="heading-part-1">
+    <div class="sec-head-bar">
+      <h2 class="sec-h2" id="heading-part-1"><span>I.</span>A Taxonomy of Untruth</h2>
+      <button type="button" class="ink-link" id="toggle-all-tiers">Unfold all six tiers continuously</button>
+    </div>
+    <p class="sec-intro" style="max-width:560px;">The 42 subtypes below are grouped into <strong>six tiers</strong> ordered by how the speaker (or system) stands toward truth: moving left to right shifts from an honest slip by someone trying to be accurate (<strong>Tier 1</strong>), through bent judgment (<strong>Tier 2</strong>), indifference to truth (<strong>Tier 3</strong>), knowing deception (<strong>Tier 4</strong>), and coordinated campaigns (<strong>Tier 5</strong>), to <strong>Tier 6</strong>, where incentives produce falsity with no single liar.</p>
+
+    <div class="continuum-fig" role="group" aria-label="Six-tier continuum from Innocent to Emergent">
+      <div class="regime-row" aria-hidden="true">
+        <div class="regime-span">Tiers 1 &amp; 2 · Sincere speaker</div>
+        <div class="regime-span">Tier 3 · Indifferent</div>
+        <div class="regime-span">Tiers 4 to 6 · Deliberate deception to systemic loop</div>
+      </div>
+      <div class="axis-track" role="tablist" aria-label="Six epistemic tiers">
+        <div class="axis-line" aria-hidden="true"></div>
+        <button type="button" class="axis-stop is-active" role="tab" aria-selected="true" data-tier-step="01">
+          <span class="axis-dot" aria-hidden="true"></span>
+          <span class="s-lbl"><span class="s-idx">1.</span>Innocent</span>
+          <span class="s-cnt">6 subtypes</span>
+        </button>
+        <button type="button" class="axis-stop" role="tab" aria-selected="false" data-tier-step="02">
+          <span class="axis-dot" aria-hidden="true"></span>
+          <span class="s-lbl"><span class="s-idx">2.</span>Distorted</span>
+          <span class="s-cnt">6 subtypes</span>
+        </button>
+        <button type="button" class="axis-stop" role="tab" aria-selected="false" data-tier-step="03">
+          <span class="axis-dot" aria-hidden="true"></span>
+          <span class="s-lbl"><span class="s-idx">3.</span>Indifferent</span>
+          <span class="s-cnt">6 subtypes</span>
+        </button>
+        <button type="button" class="axis-stop" role="tab" aria-selected="false" data-tier-step="04">
+          <span class="axis-dot" aria-hidden="true"></span>
+          <span class="s-lbl"><span class="s-idx">4.</span>Deceptive</span>
+          <span class="s-cnt">8 subtypes</span>
+        </button>
+        <button type="button" class="axis-stop" role="tab" aria-selected="false" data-tier-step="05">
+          <span class="axis-dot" aria-hidden="true"></span>
+          <span class="s-lbl"><span class="s-idx">5.</span>Strategic</span>
+          <span class="s-cnt">8 subtypes</span>
+        </button>
+        <button type="button" class="axis-stop" role="tab" aria-selected="false" data-tier-step="06">
+          <span class="axis-dot" aria-hidden="true"></span>
+          <span class="s-lbl"><span class="s-idx">6.</span>Emergent</span>
+          <span class="s-cnt">8 subtypes</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="taxonomy-container" data-verbatim></div>
+    <p style="font-size:14px; font-style:italic; color:var(--ink-2); margin:16px 0 0; max-width:560px;">Why the tier distinction matters: applying Tier 1 fact-checking to Tier 3 filler, Tier 5 coordinated campaigns, or Tier 6 incentive loops fails because it treats an indifferent or systemic problem like an honest factual slip.</p>
+  </section>
+
+  <section class="paper-sec part-divider" id="sec-channels" aria-labelledby="heading-part-2">
+    <div class="sec-head-bar">
+      <h2 class="sec-h2" id="heading-part-2"><span>II.</span>How Commercial Information Gets Corrupted</h2>
+    </div>
+    <p class="sec-intro" style="max-width:560px;">A buyer can discount one sponsored post or one exaggerated label on its own. When articles, search results, reviews, expert quotes, packaging, and store rankings are all shaped by seller incentives at once, there is no clean source left to check them against.</p>
+
+    <p class="stage-caption">Stage 1 · Structural root cause (information asymmetry × misaligned incentives)</p>
+    <div class="axiom-triptych">
+      <div class="triptych-col">
+        <strong>The seller knows more than the buyer.</strong>
+        Sellers know how a product actually holds up; marketing fills the gap buyers cannot verify up front.
+      </div>
+      <div class="triptych-col">
+        <strong>Seller revenue is not buyer outcome.</strong>
+        When long-term product quality is invisible at checkout, sellers optimize for whatever closes the sale today.
+      </div>
+      <div class="triptych-col">
+        <strong>Whoever pays the messenger shapes the message.</strong>
+        Funding flow predicts editorial recommendations far more reliably than any disclosure footnote.
+      </div>
+    </div>
+
+    <div class="flow-stem" aria-hidden="true">
+      <svg width="18" height="38" viewBox="0 0 18 38" fill="none">
+        <line x1="9" y1="0" x2="9" y2="34" stroke="currentColor" stroke-width="1.5"/>
+        <polyline points="4,29 9,35 14,29" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>flows through six commercial channels</span>
+    </div>
+
+    <p class="stage-caption">Stage 2 · The apparatus (select a channel to inspect its tactics)</p>
+    <div class="channel-schematic">
+      <div class="channel-index" id="channel-tabs" role="tablist" aria-label="Six commercial distortion channels"></div>
+      <div class="channel-sheet" id="channel-panel" role="tabpanel" data-verbatim></div>
+    </div>
+
+    <div class="flow-stem" aria-hidden="true">
+      <svg width="18" height="38" viewBox="0 0 18 38" fill="none">
+        <line x1="9" y1="0" x2="9" y2="34" stroke="currentColor" stroke-width="1.5"/>
+        <polyline points="4,29 9,35 14,29" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span>compounds in the aggregate into five steady-state market effects</span>
+    </div>
+
+    <p class="stage-caption">Stage 3 · Emergent market outputs</p>
+    <div class="effects-table" data-verbatim>
+      <div class="effect-row">
+        <h3 class="effect-name"><span>1.</span>Benchmark Theater</h3>
+        <p class="effect-desc">Brands optimize for publicized test metrics rather than the capability those tests were meant to measure.</p>
+      </div>
+      <div class="effect-row">
+        <h3 class="effect-name"><span>2.</span>Goodhart Drift</h3>
+        <p class="effect-desc">Once star ratings, review counts, or rankings become revenue targets, they stop tracking buyer satisfaction.</p>
+      </div>
+      <div class="effect-row">
+        <h3 class="effect-name"><span>3.</span>AI Amplification Loop</h3>
+        <p class="effect-desc">Language models train on and retrieve distorted commercial pages, synthesizing corruption back to buyers as authority.</p>
+      </div>
+      <div class="effect-row">
+        <h3 class="effect-name"><span>4.</span>Trust Collapse</h3>
+        <p class="effect-desc">Buyers who can no longer discriminate fall back to brand familiarity, rewarding incumbency over product merit.</p>
+      </div>
+      <div class="effect-row">
+        <h3 class="effect-name"><span>5.</span>Decision-Time Opacity</h3>
+        <p class="effect-desc">At the moment of choice, a careful buyer still cannot tell which review, award, or claim was honest.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper-sec part-divider" id="sec-lineage" aria-labelledby="heading-part-3">
+    <div class="sec-head-bar">
+      <h2 class="sec-h2" id="heading-part-3"><span>III.</span>Intellectual Lineage &amp; Further Reading</h2>
+    </div>
+    <p class="sec-intro">Coined terms, foundational papers, and disciplinary traditions that shaped the six tiers and commercial channels above.</p>
+
+    <div data-verbatim>
+      <div class="ref-row">
+        <div>
+          <h3 class="ref-domain">Confabulation, Heuristics &amp; Motivated Cognition</h3>
+          <p class="ref-scope">Tiers 1 &amp; 2</p>
+        </div>
+        <ul class="ref-entries">
+          <li><strong>Amos Tversky &amp; Daniel Kahneman</strong> (1974), <a class="ref-link" href="https://doi.org/10.1126/science.185.4157.1124" target="_blank" rel="noopener">&ldquo;Judgment under Uncertainty: Heuristics and Biases,&rdquo;</a> <em>Science</em>. Anchoring, availability, and systematic cognitive bias.</li>
+          <li><strong>Ziva Kunda</strong> (1990), <a class="ref-link" href="https://doi.org/10.1037/0033-2909.108.3.480" target="_blank" rel="noopener">&ldquo;The Case for Motivated Reasoning,&rdquo;</a> <em>Psychological Bulletin</em>. Directional reasoning toward a preferred conclusion while maintaining an illusion of objectivity.</li>
+          <li><strong>Richard P. Feynman</strong> (1974), <a class="ref-link" href="https://calteches.library.caltech.edu/51/2/CargoCult.htm" target="_blank" rel="noopener">&ldquo;Cargo Cult Science&rdquo;</a> (Caltech commencement address). Ritual mimicry of scientific form without the underlying integrity or mechanism.</li>
+          <li><strong>William Hirstein</strong> (2005), <a class="ref-link" href="https://mitpress.mit.edu/9780262582711/brain-fiction/" target="_blank" rel="noopener"><em>Brain Fiction: Self-Deception and the Riddle of Confabulation</em></a> (MIT Press), alongside <strong>Ziwei Ji et al.</strong> (2023), <a class="ref-link" href="https://doi.org/10.1145/3571730" target="_blank" rel="noopener">&ldquo;Survey of Hallucination in Natural Language Generation,&rdquo;</a> <em>ACM Computing Surveys</em>.</li>
+        </ul>
+      </div>
+
+      <div class="ref-row">
+        <div>
+          <h3 class="ref-domain">Truth-Indifference &amp; Bullshit</h3>
+          <p class="ref-scope">Tier 3</p>
+        </div>
+        <ul class="ref-entries">
+          <li><strong>Harry G. Frankfurt</strong> (1986 essay; 2005 book), <a class="ref-link" href="https://press.princeton.edu/books/hardcover/9780691122946/on-bullshit" target="_blank" rel="noopener"><em>On Bullshit</em></a> (Princeton University Press). Foundational distinction between the liar, who cares about truth enough to conceal it, and the bullshitter, who is indifferent to how things really are.</li>
+          <li><strong>Gordon Pennycook, J. Allan Cheyne, Nathaniel Barr, Derek J. Koehler &amp; Jonathan A. Fugelsang</strong> (2015), <a class="ref-link" href="https://doi.org/10.1017/S1930297500006999" target="_blank" rel="noopener">&ldquo;On the reception and detection of pseudo-profound bullshit,&rdquo;</a> <em>Judgment and Decision Making</em>. Coined and tested <em>pseudo-profound bullshit</em> (syntactically intact, semantically vacuous prose).</li>
+        </ul>
+      </div>
+
+      <div class="ref-row">
+        <div>
+          <h3 class="ref-domain">Quantitative Deception &amp; Base-Rate Framing</h3>
+          <p class="ref-scope">Tier 4</p>
+        </div>
+        <ul class="ref-entries">
+          <li><strong>Darrell Huff</strong> (1954), <a class="ref-link" href="https://wwnorton.com/books/How-to-Lie-with-Statistics/" target="_blank" rel="noopener"><em>How to Lie with Statistics</em></a> (W. W. Norton). Denominator tricks, truncated axes, and selective sampling.</li>
+          <li><strong>Carl T. Bergstrom &amp; Jevin D. West</strong> (2020), <a class="ref-link" href="https://www.penguinrandomhouse.com/books/563882/calling-bullshit-by-carl-t-bergstrom-and-jevin-d-west/" target="_blank" rel="noopener"><em>Calling Bullshit: The Art of Skepticism in a Data-Driven World</em></a> (Random House). Spurious decimal precision, selection bias, and quantitative authority theater.</li>
+        </ul>
+      </div>
+
+      <div class="ref-row">
+        <div>
+          <h3 class="ref-domain">Information Disorder &amp; Asymmetric Rebuttal</h3>
+          <p class="ref-scope">Tier 5</p>
+        </div>
+        <ul class="ref-entries">
+          <li><strong>Claire Wardle &amp; Hossein Derakhshan</strong> (2017), <a class="ref-link" href="https://shorensteincenter.org/information-disorder-framework-for-research-and-policy-making/" target="_blank" rel="noopener"><em>Information Disorder: Toward an Interdisciplinary Framework for Research and Policy Making</em></a> (Council of Europe). Formalized the three-part split across <em>misinformation</em>, <em>disinformation</em>, and <em>malinformation</em>.</li>
+          <li><strong>Eugenie C. Scott</strong> (1994, National Center for Science Education), who coined <em>Gish Gallop</em> for high-volume floods of weak assertions, paired with <strong>Alberto Brandolini</strong>&rsquo;s Bullshit Asymmetry Principle (2013) on why refutation costs an order of magnitude more effort than production.</li>
+          <li><strong>Walter Lippmann</strong> (1922), <a class="ref-link" href="https://www.gutenberg.org/ebooks/6456" target="_blank" rel="noopener"><em>Public Opinion</em></a>, and <strong>Edward S. Herman &amp; Noam Chomsky</strong> (1988), <a class="ref-link" href="https://www.penguinrandomhouse.com/books/78932/manufacturing-consent-by-edward-s-herman-and-noam-chomsky/" target="_blank" rel="noopener"><em>Manufacturing Consent</em></a> (Pantheon). Institutional propaganda and manufactured consensus.</li>
+        </ul>
+      </div>
+
+      <div class="ref-row">
+        <div>
+          <h3 class="ref-domain">Emergent Loops, Goodharting &amp; Model Collapse</h3>
+          <p class="ref-scope">Tier 6</p>
+        </div>
+        <ul class="ref-entries">
+          <li><strong>Charles A. E. Goodhart</strong> (1975) &amp; <strong>Marilyn Strathern</strong> (1997), <a class="ref-link" href="https://doi.org/10.1002/(SICI)1234-981X(199707)5:3%3C305::AID-EURO184%3E3.0.CO;2-4" target="_blank" rel="noopener">&ldquo;&lsquo;Improving ratings&rsquo;: audit in the British University system,&rdquo;</a> <em>European Review</em>. <em>Goodhart&rsquo;s Law</em> and Strathern&rsquo;s canonical restatement: when a measure becomes a target, it ceases to be a good measure.</li>
+          <li><strong>Alfred Korzybski</strong> (1933), <em>Science and Sanity</em> (Institute of General Semantics), coining &ldquo;the map is not the territory&rdquo;; <strong>Sushil Bikhchandani, David Hirshleifer &amp; Ivo Welch</strong> (1992), <a class="ref-link" href="https://doi.org/10.1086/261849" target="_blank" rel="noopener">&ldquo;A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades,&rdquo;</a> <em>Journal of Political Economy</em>; and <strong>John P. A. Ioannidis</strong> (2005), <a class="ref-link" href="https://doi.org/10.1371/journal.pmed.0020124" target="_blank" rel="noopener">&ldquo;Why Most Published Research Findings Are False,&rdquo;</a> <em>PLOS Medicine</em>.</li>
+          <li><strong>Ilia Shumailov et al.</strong> (2024), <a class="ref-link" href="https://doi.org/10.1038/s41586-024-07566-y" target="_blank" rel="noopener">&ldquo;AI models collapse when trained on recursively generated data,&rdquo;</a> <em>Nature</em>. Empirical basis for recursive <em>corpus drift</em> and synthetic amplification loops.</li>
+        </ul>
+      </div>
+
+      <div class="ref-row">
+        <div>
+          <h3 class="ref-domain">Asymmetric Information &amp; Principal-Agent Incentives</h3>
+          <p class="ref-scope">Part II · Commercial Channels</p>
+        </div>
+        <ul class="ref-entries">
+          <li><strong>George A. Akerlof</strong> (1970), <a class="ref-link" href="https://doi.org/10.2307/1879431" target="_blank" rel="noopener">&ldquo;The Market for &lsquo;Lemons&rsquo;: Quality Uncertainty and the Market Mechanism,&rdquo;</a> <em>Quarterly Journal of Economics</em>. How seller-buyer information asymmetry drives quality opacity and market trust collapse.</li>
+          <li><strong>Michael C. Jensen &amp; William H. Meckling</strong> (1976), <a class="ref-link" href="https://doi.org/10.1016/0304-405X(76)90026-X" target="_blank" rel="noopener">&ldquo;Theory of the Firm: Managerial Behavior, Agency Costs and Ownership Structure,&rdquo;</a> <em>Journal of Financial Economics</em>, and <strong>Bengt Holmstr&ouml;m</strong> (1979), <a class="ref-link" href="https://doi.org/10.2307/3003320" target="_blank" rel="noopener">&ldquo;Moral Hazard and Observability,&rdquo;</a> <em>Bell Journal of Economics</em>. Why agents optimize for measurable short-term conversion when principal outcomes are unobservable up front.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div>
+      <h2>Origins &amp; scope</h2>
+      <p>First worked out live in conversation at the Healthspan Salon on May 7, 2026 in Los Angeles, a practitioner gathering on truth in wellness, alongside its companion map of commercial information distortion.</p>
+      <p>Jessica Ho conceived the framing and directed the structure and editorial revisions; Claude and Gemini assisted with literature synthesis, subtype drafting, and page layout. It is a thinking tool rather than an academic survey.</p>
+    </div>
+    <div>
+      <h2>Concept &amp; Editorial Direction</h2>
+      <p><strong>Jessica Ho</strong> · Product Manager, Los Angeles.</p>
+      <p>
+        <a href="https://github.com/melongril" target="_blank" rel="noopener">GitHub (@melongril)</a>
+        <span> · </span>
+        <a href="https://www.linkedin.com/in/ho-jessica" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  const TIERS = [
+    {
+      num: "01", shortNum: "1", name: "Innocent",
+      stance: "The speaker believes the statement is true. No deceptive intent; the error lives in cognition, perception, or update lag.",
+      defense: "Fact-checking, instrument calibration, and fresh primary-source lookup.",
+      trap: "Applying Tier 1 fact-checking when the source is indifferent, deceptive, or incentive-corrupted.",
+      subtypes: [
+        { name: "Honest Error", def: "A cognitive slip; the belief is wrong yet sincere.", eg: "\"Australia's capital is Sydney.\"" },
+        { name: "Ignorance", def: "Speaker does not know, yet offers a guess as if it were knowledge.", eg: "\"It is about ten miles, I think.\"" },
+        { name: "Confabulation", def: "Memory generates plausible content where it has none, and the content feels true.", eg: "Vivid personal \"memories\" from infancy." },
+        { name: "Hallucination", def: "The machine analog of confabulation: a model fabricates plausible content not grounded in its input.", eg: "An LLM citing a journal paper that does not exist." },
+        { name: "Measurement Error", def: "Instrument or method introduces drift; the number is reported faithfully yet is wrong.", eg: "A thermometer mis-calibrated by 3°C." },
+        { name: "Stale Truth", def: "Once true, no longer is. Belief failed to update when the world changed.", eg: "\"Pluto is a planet.\"" }
+      ]
+    },
+    {
+      num: "02", shortNum: "2", name: "Distorted",
+      stance: "The speaker's cognition is shaped by motive, identity, or culture toward a preferred conclusion. They believe what they say, yet belief itself is bent at the source.",
+      defense: "Perspective-taking, pre-committed criteria, and accountability structures.",
+      trap: "Piling on raw facts without addressing the identity or incentive lens filtering them.",
+      subtypes: [
+        { name: "Cognitive Bias", def: "Systematic deviation from rationality operating below conscious awareness.", eg: "Confirmation bias, anchoring, availability." },
+        { name: "Motivated Reasoning", def: "The conclusion is chosen first; the argument is reverse-engineered to support it.", eg: "\"Of course this benchmark is the right one.\"" },
+        { name: "Self-Deception", def: "Knowing while choosing not to know. Preferred belief overrides accessible evidence.", eg: "Leaving bank statements unopened so you can keep spending as if the balance is fine." },
+        { name: "Myth", def: "A functional narrative believed at scale, optimized for shared meaning over literal accuracy.", eg: "Founding stories, origin myths, hero narratives." },
+        { name: "Conventional Wisdom", def: "Heuristics assumed true because they are widely repeated and rarely re-examined.", eg: "\"Breakfast is the most important meal of the day.\"" },
+        { name: "Cargo Cult", def: "Ritualistic mimicry of surface form without grasp of the underlying mechanism.", eg: "Adopting OKRs because high-performing companies use them." }
+      ]
+    },
+    {
+      num: "03", shortNum: "3", name: "Indifferent",
+      stance: "The speaker does not care whether the statement is true. Lying respects truth enough to negate it; bullshit ignores truth altogether.",
+      defense: "Indifference and dismissal; engagement validates it.",
+      trap: "Fact-checking filler copy line by line, granting empty speech the status of a serious claim.",
+      subtypes: [
+        { name: "Bullshit", def: "Speech aimed at impression rather than accuracy, unconcerned with whether it holds.", eg: "Filler answers in interviews." },
+        { name: "Marketing Fluff", def: "Emotionally evocative copy that asserts nothing falsifiable.", eg: "\"Awaken your skin's potential.\"" },
+        { name: "Performative Speech", def: "The saying is the act; content serves the social gesture, not a truth claim.", eg: "Corporate solidarity statements." },
+        { name: "Corporate Jargon", def: "Words that signal participation in a discourse without committing to a referent.", eg: "Synergy. Solutions. Innovate. Holistic." },
+        { name: "Pseudo-Profound", def: "Syntactically valid, semantically empty prose dressed as depth.", eg: "\"Hidden meaning transforms unparalleled abstract beauty.\"" },
+        { name: "Vibe Assertion", def: "Claims whose function is mood-setting rather than information transfer.", eg: "\"This is the most important launch in our history.\"" }
+      ]
+    },
+    {
+      num: "04", shortNum: "4", name: "Deceptive",
+      stance: "The speaker knows the truth and asserts otherwise, or arranges true statements to mislead.",
+      defense: "Forensic exposure, denominator inspection, and enforceable consequence.",
+      trap: "Checking each isolated sentence in a half-truth and calling the whole pitch accurate.",
+      subtypes: [
+        { name: "Lie", def: "A false assertion knowingly presented as true.", eg: "\"I never received the email.\"" },
+        { name: "Half-Truth", def: "Selectively true claims arranged to mislead by composition rather than fabrication.", eg: "\"Our lowest-priced plan starts at $9\" (most users land at $79)." },
+        { name: "Lie of Omission", def: "Withholding information the listener needs to interpret stated facts accurately.", eg: "A glowing review that omits sponsorship disclosure." },
+        { name: "Misdirection", def: "Drawing attention away from the relevant fact toward a true, unrelated detail.", eg: "Answering the question that was easy, not the one asked." },
+        { name: "Cherry-Picking", def: "Real evidence stacked selectively so true examples misrepresent the whole.", eg: "\"Three studies show...\" (out of forty)." },
+        { name: "Statistical Lie", def: "Technically valid math framed to mislead via base rate, denominator, or axis.", eg: "\"Sales doubled\" from two units to four." },
+        { name: "Equivocation", def: "A key term shifts meaning mid-argument while pretending the logic held steady.", eg: "\"Theory\" used as \"guess\" in one sentence and \"framework\" in the next." },
+        { name: "False Precision", def: "Spurious decimal specificity that signals rigor where none exists.", eg: "\"73.4% of customers prefer ours.\"" }
+      ]
+    },
+    {
+      num: "05", shortNum: "5", name: "Strategic",
+      stance: "Coordinated, scaled deception in service of a larger campaign. Not one liar, an apparatus.",
+      defense: "Source provenance, funding-graph tracing, and skepticism toward manufactured consensus.",
+      trap: "Debating twenty weak assertions one at a time during a Gish gallop.",
+      subtypes: [
+        { name: "Disinformation", def: "False information spread deliberately to deceive a population.", eg: "State-sponsored election interference." },
+        { name: "Misinformation", def: "False information spread without deceptive intent by people who believed disinformation.", eg: "Family group-chat health claims." },
+        { name: "Malinformation", def: "True information weaponized out of context or timed to mislead.", eg: "Selectively released private correspondence." },
+        { name: "Propaganda", def: "Mass narrative shaping toward a political or commercial outcome, tonal more than factual.", eg: "War-time framing of casualties." },
+        { name: "Astroturfing", def: "Manufactured grassroots: coordinated voices wearing the costume of organic consensus.", eg: "A \"concerned citizens\" group funded by a trade association." },
+        { name: "The Big Lie", def: "A brazen falsehood repeated until ambient, designed to feel too large to refute conventionally.", eg: "Sustained denial of a documented event." },
+        { name: "Gish Gallop", def: "Volume of weak claims that overwhelms rebuttal; truth has a speed limit while bullshit does not.", eg: "Twenty unsourced assertions in a debate; the rebuttal can address two." },
+        { name: "Manufactured Consensus", def: "Building the appearance of broad agreement by amplifying selected voices.", eg: "Industry-funded \"expert panels.\"" }
+      ]
+    },
+    {
+      num: "06", shortNum: "6", name: "Emergent",
+      stance: "No single liar. Incentives, metrics, or feedback loops produce falsity as a steady-state output while each individual actor behaves rationally.",
+      defense: "System redesign: changing the metric, platform incentive, or funding model itself.",
+      trap: "Debunking emergent statistical drift one isolated claim at a time.",
+      subtypes: [
+        { name: "Goodhart's Law", def: "When a measure becomes a target, optimization decouples the metric from reality.", eg: "Test scores rising while learning does not." },
+        { name: "Benchmark Theater", def: "Optimize the test rather than the capability; the score is real, the generalization is not.", eg: "Models trained on contaminated evaluation sets." },
+        { name: "Selection Bias", def: "What gets sampled shapes what looks true; the dataset writes the world.", eg: "Survivorship in returns analysis when only happy buyers are surveyed." },
+        { name: "Replication Crisis", def: "Published findings fail on re-run because incentives reward novelty over reliability.", eg: "Underpowered positive studies across social science." },
+        { name: "Information Cascade", def: "Each actor rationally defers to prior citations until speculation hardens into canon.", eg: "Citation chains tracing back to a single press release." },
+        { name: "Map-Territory Confusion", def: "A simplified model or metric is mistaken for the physical reality it represents.", eg: "\"The dashboard says we hit target.\"" },
+        { name: "Reification", def: "An abstraction is treated as a concrete entity with its own agency.", eg: "\"The market wants this.\"" },
+        { name: "Corpus Drift", def: "When a corpus that trains future systems is corrupted, distortion is laundered into authority.", eg: "Language models trained on AI-generated SEO sludge." }
+      ]
+    }
+  ];
+
+  const CHANNELS = [
+    {
+      num: "1.", name: "Editorial Channel",
+      tiersPlain: "Distorted, Deceptive, and Emergent (Tiers 2, 4, 6)",
+      mech: "Ad-funded media: editorial coverage is shaped by who buys ads, who provides early access, and who pays referral commission.",
+      tactics: [
+        "Native advertising indistinguishable from independent editorial",
+        "\"Best of\" listicles authored for affiliate commission",
+        "Sponsored awards, \"Editor's Choice,\" and \"Best in class\" badges",
+        "Coverage-for-access trades with brand PR teams",
+        "\"Independent\" reviews monetized by outbound referral fees"
+      ]
+    },
+    {
+      num: "2.", name: "Search Channel",
+      tiersPlain: "Indifferent, Strategic, and Emergent (Tiers 3, 5, 6)",
+      mech: "SEO and programmatic sludge: ranking algorithms are gameable through technique rather than earned through accuracy.",
+      tactics: [
+        "Keyword-stuffed roundups ranking above primary documentation",
+        "Programmatic AI review farms operating at scale",
+        "\"Best X for Y\" guides written by authors who never touched X",
+        "Affiliate-stack domains masquerading as specialist publications",
+        "Schema markup used to simulate hands-on authority"
+      ]
+    },
+    {
+      num: "3.", name: "Social Proof Channel",
+      tiersPlain: "Deceptive, Strategic, and Emergent (Tiers 4, 5, 6)",
+      mech: "Trust-by-volume signals are buyable: star counts and upvotes are gated by capital and effort rather than truth.",
+      tactics: [
+        "Paid, generated, and exchanged five-star launch reviews",
+        "Review gating where only satisfied buyers are prompted to post",
+        "Creator \"honest reviews\" with undisclosed retainers",
+        "Astroturfed grassroots enthusiasm in hobbyist forums",
+        "Inflated user counts and \"trusted by\" logo walls"
+      ]
+    },
+    {
+      num: "4.", name: "Authority Channel",
+      tiersPlain: "Distorted, Deceptive, and Strategic (Tiers 2, 4, 5)",
+      mech: "Expert and scientific framing without enforcement: the aesthetics of rigor decoupled from rigor itself.",
+      tactics: [
+        "Industry-funded studies placed in sponsor-friendly journals",
+        "Pay-to-play trade awards and seals",
+        "Paid expert testimonials presented as neutral peer consensus",
+        "\"Clinically proven\" headlines with no enforced standard for the phrase",
+        "Credentialed influencers monetizing clinical trust and affiliate links at once"
+      ]
+    },
+    {
+      num: "5.", name: "Marketing & Labeling Channel",
+      tiersPlain: "Indifferent and Deceptive (Tiers 3, 4)",
+      mech: "Claims regulation lags claim invention: vague or asterisked claims live in the space between what is true and what is enforceable.",
+      tactics: [
+        "Hero-ingredient theater (trace active dusted in for the front label)",
+        "Unregulated descriptors: \"clinical strength,\" \"dermatologist tested\"",
+        "Greenwashing, ethical-washing, and science-washing",
+        "Invented category labels that imply standards (\"clean,\" \"medical grade\")",
+        "Asterisk economy: \"Up to 24 hours*\" under sealed lab conditions"
+      ]
+    },
+    {
+      num: "6.", name: "Platform Channel",
+      tiersPlain: "Deceptive and Emergent (Tiers 4, 6)",
+      mech: "Marketplaces earn on transaction volume regardless of buyer regret, weighting discovery toward ad spend over outcome.",
+      tactics: [
+        "Search rankings weighted by advertiser spend rather than buyer fit",
+        "Recommendation feeds tuned for engagement over long-term utility",
+        "\"Best seller\" badges driven by inventory volume multiplied by ad spend",
+        "Catalog-wide star-rating inflation over time",
+        "Pay-to-list top slots surfaced as \"featured\" picks"
+      ]
+    }
+  ];
+
+  // Sandbox-safe theme persistence
+  const safeGetTheme = () => { try { return window.localStorage.getItem("jh-fg-theme"); } catch (e) { return null; } };
+  const safeSetTheme = (v) => { try { window.localStorage.setItem("jh-fg-theme", v); } catch (e) {} };
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const saved = safeGetTheme();
+  if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+  const syncTheme = () => { themeBtn.textContent = root.getAttribute("data-theme") === "dark" ? "Warm paper" : "Dark slate"; };
+  syncTheme();
+  themeBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    safeSetTheme(next);
+    syncTheme();
+  });
+
+  // Render Taxonomy Plates
+  const taxContainer = document.getElementById("taxonomy-container");
+  TIERS.forEach(tier => {
+    const plate = document.createElement("article");
+    plate.className = "tier-plate";
+    plate.dataset.tierBlock = tier.num;
+    const specs = tier.subtypes.map(st => `
+      <div>
+        <h4 class="specimen-name">${st.name}</h4>
+        <p class="specimen-def">${st.def}</p>
+        <p class="specimen-eg">${st.eg}</p>
+      </div>`).join("");
+    plate.innerHTML = `
+      <div>
+        <h3 class="plate-tier-h"><span>Tier ${tier.shortNum} ·</span>${tier.name}</h3>
+        <p class="plate-stance">${tier.stance}</p>
+        <p class="plate-meta"><strong>What addresses it:</strong> ${tier.defense}</p>
+      </div>
+      <div class="specimen-grid">${specs}</div>`;
+    taxContainer.appendChild(plate);
+  });
+
+  let activeTier = "01";
+  let showAllTiers = false;
+  const stopBtns = document.querySelectorAll(".axis-stop");
+  const toggleAllBtn = document.getElementById("toggle-all-tiers");
+
+  function syncTiers() {
+    toggleAllBtn.textContent = showAllTiers ? "Return to single-tier view" : "Unfold all six tiers continuously";
+    stopBtns.forEach(b => {
+      const isAct = !showAllTiers && b.dataset.tierStep === activeTier;
+      b.classList.toggle("is-active", isAct);
+      b.setAttribute("aria-selected", String(isAct));
+    });
+    document.querySelectorAll("[data-tier-block]").forEach(plate => {
+      plate.hidden = !showAllTiers && (plate.dataset.tierBlock !== activeTier);
+    });
+  }
+
+  stopBtns.forEach(b => b.addEventListener("click", () => {
+    activeTier = b.dataset.tierStep;
+    showAllTiers = false;
+    syncTiers();
+  }));
+
+  toggleAllBtn.addEventListener("click", () => {
+    showAllTiers = !showAllTiers;
+    syncTiers();
+  });
+  syncTiers();
+
+  // Render Commercial Distortion Channels
+  const chTabs = document.getElementById("channel-tabs");
+  const chPanel = document.getElementById("channel-panel");
+  let activeCh = 0;
+  function renderCh() {
+    const ch = CHANNELS[activeCh];
+    chTabs.querySelectorAll(".ch-row-btn").forEach((b, i) => b.setAttribute("aria-selected", String(i === activeCh)));
+    chPanel.innerHTML = `
+      <h3>${ch.name}</h3>
+      <p class="channel-sheet-mech">${ch.mech}</p>
+      <p class="plate-meta" style="margin-bottom:18px;"><strong>Untruths entering through this channel:</strong> ${ch.tiersPlain}</p>
+      <ol class="tactic-ol">${ch.tactics.map((t, i) => `<li><span class="tactic-n">${i + 1}.</span><span>${t}</span></li>`).join("")}</ol>`;
+  }
+  CHANNELS.forEach((ch, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ch-row-btn";
+    b.setAttribute("role", "tab");
+    b.innerHTML = `<span><span class="ch-row-num">${ch.num}</span>${ch.name}</span>`;
+    b.addEventListener("click", () => { activeCh = i; renderCh(); });
+    chTabs.appendChild(b);
+  });
+  renderCh();
+})();
+</script>
+</body>
+</html>
